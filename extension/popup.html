@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syncparty</title>
+<style>
+  body{margin:0;width:320px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafafa;color:#111}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #111}
+  .logo{font-weight:700;font-size:18px;letter-spacing:-.03em}.r{color:#e5322d}
+  main{padding:14px;display:flex;flex-direction:column;gap:10px}
+  .mono{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;margin:0}
+  label{font-size:13px;display:block;margin-bottom:4px}
+  input[type=text]{width:100%;box-sizing:border-box;height:40px;border:1px solid #111;background:#fff;padding:0 10px;font:inherit}
+  .check{display:flex;gap:8px;align-items:center;font-size:13px}
+  button{height:40px;border:1px solid #111;background:#111;color:#fafafa;font:inherit;cursor:pointer}
+  button.red{background:#e5322d;border-color:#e5322d;color:#fff;font-weight:600}
+  button.line{background:none;color:#111}
+  .muted{color:#555;font-size:12px;margin:0}
+  a{color:#111}
+</style>
+</head>
+<body>
+<header><span class="logo">syncparty<span class="r">.</span></span><span class="mono" id="svc"></span></header>
+<main>
+  <section id="inRoom" hidden>
+    <p class="mono" id="roomLine"></p>
+    <p id="roleLine"></p>
+    <button class="line" type="button" id="leave">Leave this room</button>
+  </section>
+  <section id="joinForm" hidden>
+    <div><label for="code">Room code or invite link</label><input type="text" id="code" placeholder="PARTY-XXXXXXXXXX" autocomplete="off"></div>
+    <div style="margin-top:8px"><label for="name">Your name</label><input type="text" id="name" maxlength="24" placeholder="e.g. Alex"></div>
+    <label class="check" style="margin-top:8px"><input type="checkbox" id="host"> I'm the host (this tab controls playback)</label>
+    <button class="red" type="button" id="join" style="margin-top:8px;width:100%">Sync this tab</button>
+    <p class="muted" style="margin-top:8px">Tip: in your Syncparty room, choose Streaming and press "Open synced tab". It fills this in for you.</p>
+  </section>
+  <section id="unsupported" hidden>
+    <p>Open a video on Netflix, Prime Video, Disney+, JioHotstar or another streaming site first.</p>
+    <button class="line" type="button" id="inject">Try on this site anyway</button>
+  </section>
+  <p class="muted"><a href="#" id="openApp">Open Syncparty</a></p>
+</main>
+<script src="config.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

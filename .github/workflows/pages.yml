@@ -31,10 +31,21 @@ jobs:
             echo "Set the Supabase URL and publishable key in config.js before deploying."
             exit 1
           fi
+      - name: Assemble the site (web app only) and zip the extension
+        run: |
+          mkdir -p _site
+          cp -r index.html config.js manifest.webmanifest css js fonts icons vendor _site/
+          mkdir -p _site/extension
+          cp extension/INSTALL.html _site/extension/
+          cp -r extension /tmp/syncparty-extension
+          rm -f /tmp/syncparty-extension/INSTALL.html
+          (cd /tmp && zip -qr "$GITHUB_WORKSPACE/_site/extension/syncparty-extension.zip" syncparty-extension)
+          touch _site/.nojekyll
+          ls -R _site | head -40
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

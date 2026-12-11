@@ -1,0 +1,54 @@
+name: Build Android app
+
+# Builds an installable APK for free on GitHub's machines.
+# Download it from the run's "Artifacts", or (for main) from the "Android app (latest)" release.
+on:
+  push:
+    branches: [main, v2-swiss-rebuild]
+    paths: ['android/**', 'capacitor.config.json', 'package.json', 'package-lock.json', 'app-shell/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Capacitor
+        run: npm ci
+      - name: Sync web shell and plugins into the Android project
+        run: npx cap sync android
+      - name: Build the APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/syncparty.apk"
+      - name: Keep the APK with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: syncparty-android
+          path: syncparty.apk
+      - name: Publish to the "android-latest" release (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Android app (latest)
+          prerelease: true
+          make_latest: false
+          body: |
+            Install on Android: download `syncparty.apk` on your phone, open it, and allow installs from your browser if asked.
+            The app opens https://kzgerman5-prog.github.io/syncparty/, so it always has the newest version of the site.
+          files: syncparty.apk

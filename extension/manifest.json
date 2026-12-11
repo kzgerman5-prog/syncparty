@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Syncparty",
+  "short_name": "Syncparty",
+  "version": "2.0.0",
+  "description": "Watch Netflix, Prime Video, Disney+ and more in sync with your Syncparty room. Everyone uses their own account.",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Syncparty", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" } },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["https://*.supabase.co/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.netflix.com/*",
+        "https://*.primevideo.com/*",
+        "https://*.amazon.com/*", "https://*.amazon.in/*", "https://*.amazon.co.uk/*", "https://*.amazon.de/*", "https://*.amazon.ae/*",
+        "https://*.disneyplus.com/*",
+        "https://*.hotstar.com/*",
+        "https://*.jiocinema.com/*",
+        "https://*.max.com/*",
+        "https://*.hulu.com/*",
+        "https://*.crunchyroll.com/*",
+        "https://tv.apple.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://*.netflix.com/*"],
+      "js": ["netflix-bridge.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://kzgerman5-prog.github.io/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["site-flag.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

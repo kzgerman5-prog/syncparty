@@ -1,0 +1,14 @@
+{
+  "appId": "com.gzmedia.syncparty",
+  "appName": "Syncparty",
+  "webDir": "app-shell",
+  "server": {
+    "url": "https://kzgerman5-prog.github.io/syncparty/",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#fafafa"
+  }
+}
