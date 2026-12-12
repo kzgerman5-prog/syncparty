@@ -3,6 +3,7 @@ import { $, config, store, sessionId, makeCode, normalizeCode, displayCode, clea
 import { initAuth, onAuth, currentUser, displayNameOf, signInWithEmail, signInWithGoogle, signOut, saveDisplayName, providers } from './auth.js';
 import { Player, parseYouTube, serviceName } from './player.js';
 import { Call } from './call.js';
+import { Browse } from './browse.js';
 
 const S = {
   sessionId: sessionId(),
@@ -322,6 +323,7 @@ function updateRoleUI() {
   document.body.classList.toggle('is-host', host);
   $('roleBadge').textContent = host ? 'HOST' : 'GUEST';
   player.setHostMode(host);
+  if (host && S.source === 'ext') browse.start();
   renderPeople();
 }
 
@@ -370,7 +372,18 @@ function setSource(source) {
     ? 'Everyone needs the Syncparty extension and their own account on that service. The video plays in their own tab.'
     : 'Each person\'s device plays the video itself. Syncparty only keeps everyone at the same moment.';
   $('urlError').hidden = true;
+  $('browse').hidden = source !== 'ext';
+  if (source === 'ext' && S.role === 'host') browse.start();
 }
+
+const browse = new Browse({
+  root: $('browse'), rows: $('browseRows'), input: $('browseQuery'), dialog: $('titleDialog'),
+  onStream: video => {
+    setVideo(video);
+    openExtTab(); // the click that picked the title lets us open the host's synced tab right away
+  },
+  onFree: video => { setVideo(video); },
+});
 
 function loadVideo() {
   if (S.role !== 'host') return;
@@ -390,20 +403,26 @@ function loadVideo() {
   }
   $('urlError').hidden = true;
   $('videoUrl').value = '';
+  setVideo(video);
+}
+
+function setVideo(video) {
+  if (S.role !== 'host') return;
   S.video = video;
-  S.lastState = { video, playing: false, time: 0, at: Date.now(), title: '' };
+  S.lastState = { video, playing: false, time: 0, at: Date.now(), title: video.title || '' };
   hideEmpty();
   player.mount(video);
   setNow(S.lastState);
   hostPublish(true);
-  addSystem('You loaded a new video.');
+  addSystem(video.title ? 'You picked ' + video.title + '.' : 'You loaded a new video.');
+  $('playerFrame').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function hostPublish(force) {
   if (S.role !== 'host' || !S.video) return;
   if (S.video.mode === 'ext') {
     // The host's extension tab sends the real timing; the web room only announces the source.
-    const st = { video: S.video, playing: false, time: 0, at: Date.now(), title: S.video.service, announce: true };
+    const st = { video: S.video, playing: false, time: 0, at: Date.now(), title: S.video.title || S.video.service, announce: true };
     S.lastState = st;
     if (force) broadcast('playback', st);
     return;

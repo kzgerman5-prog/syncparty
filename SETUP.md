@@ -36,6 +36,13 @@ After step 1, the extension zip is at https://kzgerman5-prog.github.io/syncparty
 Publishing it on the Chrome Web Store costs a one-time $5 developer fee; until then, people install it with "Load unpacked".
 If you ever move the site to another address, update `appUrl` in `extension/config.js` and the `site-flag.js` match in `extension/manifest.json`.
 
+## 5b. Browse page for Streaming (free TMDB key)
+When the host picks **Streaming**, a big search bar and Netflix-style rows appear. Free public-domain films work right away.
+To show every movie, show and anime with posters and "where to watch":
+1. Sign up at https://www.themoviedb.org/signup, then Settings → API → request a free Developer key.
+2. Paste the **API Key** (or the longer **API Read Access Token**) into `config.js` as `tmdbApiKey: '...'`.
+3. Optional: set `watchRegion: 'IN'` (or your country) for the "where to watch" lists.
+
 ## 6. Android app
 The **Build Android app** workflow builds `syncparty.apk` on every change to the Android project:
 - From a branch: open the workflow run on GitHub → **Artifacts** → `syncparty-android`.

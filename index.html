@@ -179,6 +179,16 @@
         <p class="error" id="urlError" hidden></p>
       </section>
 
+      <section class="browse host-only" id="browse" hidden aria-label="Find something to watch">
+        <div class="browse-search">
+          <svg class="browse-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr" for="browseQuery">Search movies, shows and anime</label>
+          <input id="browseQuery" class="browse-input" type="search" placeholder="Search movies, shows, anime" autocomplete="off" spellcheck="false">
+        </div>
+        <div id="browseRows" class="browse-rows"></div>
+        <p class="mono small muted browse-credit">TITLES AND POSTERS: TMDB (THIS PRODUCT USES THE TMDB API BUT IS NOT ENDORSED OR CERTIFIED BY TMDB). WHERE TO WATCH: JUSTWATCH. FREE FILMS: INTERNET ARCHIVE.</p>
+      </section>
+
       <section class="panel guest-only" id="guestPanel">
         <div class="row gap">
           <span class="live-dot" id="guestDot" aria-hidden="true"></span>
@@ -235,6 +245,7 @@
   <div class="react-layer" id="reactLayer" aria-hidden="true"></div>
 </div>
 
+<dialog class="title-dialog" id="titleDialog"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="wrap">Syncparty needs JavaScript to run.</p></noscript>
 </body>
