@@ -14,9 +14,9 @@ window.SYNCPARTY_CONFIG = {
   // Streaming browse page. A free TMDB key (themoviedb.org → Settings → API) shows every
   // movie, show and anime with posters and where to watch. Either the "API Key" or the
   // longer "API Read Access Token" works. Without it, only the free films row appears.
-  tmdbApiKey: '',
+  tmdbApiKey: 'cf7373ff293365c52c2497f64d8e51d0',
   // Country for "where to watch" (two letters, e.g. 'IN', 'US', 'AE'). Empty = from the browser.
-  watchRegion: '',
+  watchRegion: 'IN',
 
   // Voice and camera. STUN servers help two devices find each other.
   iceServers: [
