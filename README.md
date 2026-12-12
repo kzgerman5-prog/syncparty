@@ -1,43 +1,47 @@
-# SyncParty
+# Syncparty
 
-Make a room, send the invite link, and watch together. The host controls a shared YouTube or public MP4 player; guests follow playback and can chat. Voice and camera are optional, off by default, and available when someone chooses to join.
+Make a room, send the link and watch together in sync. Talk over it with voice or camera, chat, react.
+A GZ Media project.
 
-## One-time project setup
+**Live:** https://kzgerman5-prog.github.io/syncparty/ · **Setup checklist:** [SETUP.md](SETUP.md)
 
-The room service uses Supabase Realtime. This replaces direct browser-to-browser connections, which can be blocked by school, mobile, or home network firewalls.
+## What's in v2
+- **New design** (Swiss): landing page, sign-in or guest, and the room. Light and dark, phone-first layout.
+- **Better sync**: every device measures its clock against the host's, the host sends its position every few seconds, and guests are pulled back if they drift more than a second (direct videos are nudged smoothly).
+- **Calls in the room**: voice and camera tiles beside the video, mute, camera on/off, speaking indicator. No pop-up window. Backup hosted call if a network blocks direct calls.
+- **Rooms survive the host leaving**: hosting passes to the next person automatically. Reloading drops you back into your room.
+- **Accounts or guest**: guests just type a name. Email sign-in links (Google optional) keep your name and recent rooms.
+- **Reactions**, @mentions, people list with host controls (make host, remove, ban).
+- **Streaming services** through the browser extension in `extension/`: Netflix, Prime Video, Disney+, JioHotstar, Max, Hulu, Crunchyroll, Apple TV+.
+- **Android app** in `android/` (Capacitor), built into an APK by GitHub Actions.
 
-1. Create a Supabase project.
-2. Copy its Project URL and **publishable** key from the project's Connect dialog. Make sure public Realtime channels are enabled in the project's Realtime settings.
-3. Paste them into `config.js`. Do not use a secret or `service_role` key.
-4. Push the project to the `main` branch of GitHub. The Pages workflow deploys the static app after `config.js` has real project values.
+## How it works
+- Static site (no build step): `index.html`, `css/`, `js/`, served by GitHub Pages.
+- Rooms are Supabase Realtime channels (`party:<code>`): presence lists who's here, broadcast carries playback, chat and call messages. Nothing is stored in a database.
+- Each person's device plays the video itself; only play/pause/time is shared.
+- Calls are WebRTC connections between everyone in the call, signalled over the same channel. Good for small rooms (up to 8 by default).
 
-Room channels use Supabase's public Broadcast and Presence features. Each room has a random 10-character code. Messages and viewer presence are temporary; the app does not store chat or video files in a database. The publishable key and project URL are visible to site visitors by design; never put a secret or `service_role` key in this static app. The room creator does this setup once. Everyone using the app just creates a room or opens an invite link.
+| Folder | What it is |
+|---|---|
+| `js/app.js` | Rooms, presence, host hand-over, sync, chat, reactions |
+| `js/player.js` | YouTube, direct video and streaming (extension) sources |
+| `js/call.js` | Voice and camera calls |
+| `js/auth.js` | Optional sign-in |
+| `extension/` | Browser extension for streaming services |
+| `android/`, `capacitor.config.json` | Android app shell |
+| `supabase/schema.sql` | Tables for later account features |
+| `test/` | Automated tests (fake Realtime between browser tabs) |
 
-## Voice and camera
-
-The room includes voice and camera call controls. On desktop, calls open in a compact browser window so the watch-party room remains in its tab; the Freifunk München service refuses to load inside an embedded frame. The watch-party room code and the name already entered in SyncParty are carried into the call, so participants do not enter server details or type their name again. Use the call window's controls to mute, enable the camera, or leave. If the browser blocks the popup, allow pop-ups for SyncParty or use the direct call link. On phones and tablets, the browser may show the call as a full-screen page.
-
-The community-operated service is free, requires no account, and supports up to 70 people per room, but it does not guarantee availability. Call audio and video are processed by the provider and are not end-to-end encrypted. SyncParty does not screen-share or send watch-party video through the call; each viewer plays the video in their own YouTube or MP4 player. [Freifunk München service information](https://www.ffmuc.net/wiki/knb:meet-en).
 ## Run locally
+```
+python -m http.server 8000
+```
+Then open http://localhost:8000.
 
-Serve the folder over HTTP (for example, `python -m http.server 8000`) and open `http://localhost:8000`. Paste the same Supabase URL and publishable key into `config.js` first.
-
-## Video links
-
-Each viewer's device loads the video directly from YouTube or the supplied MP4 URL. YouTube videos must allow embedded playback. MP4 links must be public, playable in a browser, and reachable from each viewer's network. SyncParty sends playback state; it does not relay or host video files.
-
-Use **Full screen** on the video to expand the player and **Minimise** to return it to the page. The control works with the embedded player and direct video elements where the browser supports the Fullscreen API.
-
-## Chat and host controls
-
-The chat panel has a fixed, viewport-aware height. Messages scroll inside the panel, and the view stays where you left it when new messages arrive. Type `@` to pick a room member; mentions show an in-app notification and use a browser notification when permission was already granted and the tab is in the background.
-
-Hosts can remove or ban a viewer, or transfer host controls to a guest, using the **Manage** menu beside each viewer. These controls use public Supabase Realtime messages and browser-session IDs. They are for friendly rooms, not a security boundary: a determined user can bypass them, and bans last for the active room in the host's current tab.
-
-## Deploy with GitHub Pages
-
-In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions**. Push to `main` to deploy using `.github/workflows/pages.yml`.
-
-## Built with
-
-Vanilla HTML, CSS, and JavaScript; Supabase Realtime; the YouTube IFrame API; Tailwind CSS and Font Awesome from public CDNs.
+## Tests
+```
+npm install
+node test/run.cjs path/to/any.webm      # rooms, sync, chat, 3-way call, host hand-over, phone layout
+node test/run-ext.cjs path/to/any.webm  # extension: worker starts, streaming tabs follow the host
+```
+The tests replace Supabase with a fake that links browser tabs, so they run offline.

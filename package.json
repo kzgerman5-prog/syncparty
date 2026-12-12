@@ -1,0 +1,18 @@
+{
+  "name": "syncparty",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Syncparty: watch together in sync. Static web app plus Android shell and browser extension.",
+  "scripts": {
+    "test": "node test/run.cjs test/media/test.webm && node test/run-ext.cjs test/media/test.webm",
+    "android:sync": "cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/cli": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.1.2"
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fake streaming site</title></head>
+<body style="margin:0;background:#000">
+<video id="v" src="/media/test.webm" style="width:640px;height:360px" playsinline preload="auto"></video>
+<script src="/test/mock-supabase.js"></script>
+<script>
+// Stand-in for the extension's background worker, using the same mock Realtime.
+(function () {
+  const client = window.supabase.createClient();
+  const onMsg = [];
+  window.chrome = {
+    runtime: {
+      getManifest: () => ({ version: 'test' }),
+      onMessage: { addListener: fn => onMsg.push(fn) },
+      connect() {
+        const listeners = [], disc = [];
+        let ch = null;
+        const post = m => setTimeout(() => listeners.forEach(fn => fn(m)), 0);
+        const list = () => Object.values(ch.presenceState()).flat();
+        return {
+          onMessage: { addListener: fn => listeners.push(fn) },
+          onDisconnect: { addListener: fn => disc.push(fn) },
+          postMessage(msg) {
+            if (msg.t === 'resume') post({ t: 'resume', room: null });
+            if (msg.t === 'join') {
+              ch = client.channel('party:' + msg.room.code, { config: { presence: { key: msg.room.sessionId } } });
+              for (const event of ['playback', 'sync-request', 'ping', 'pong', 'chat', 'host-transfer']) ch.on('broadcast', { event }, ({ payload }) => post({ t: 'broadcast', event, payload }));
+              ch.on('presence', { event: 'sync' }, () => post({ t: 'presence', list: list() }));
+              ch.subscribe(s => { post({ t: 'status', status: s }); post({ t: 'presence', list: list() }); });
+            }
+            if (msg.t === 'send' && ch) ch.send({ type: 'broadcast', event: msg.event, payload: msg.payload });
+            if (msg.t === 'track' && ch) ch.track(msg.payload);
+            if (msg.t === 'leave' && ch) { ch.untrack(); }
+          },
+        };
+      },
+    },
+  };
+})();
+</script>
+<script src="/extension/content.js"></script>
+</body>
+</html>

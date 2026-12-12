@@ -1,104 +1,241 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8fc"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="Make a room, invite your people, and watch videos together in sync. No account needed.">
-<title>SyncParty — make tonight a watch party</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
-<style>
-:root{color-scheme:light;--ink:#20253a;--muted:#8990a5;--line:#e9ebf2;--purple:#7167e8;--lav:#f0efff}*{box-sizing:border-box}body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#f7f8fc;margin:0}button,input{font:inherit}button{cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}button:active{transform:scale(.98)}.hidden{display:none!important}.panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 35px #25294a08}.btn-primary{background:var(--purple);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:700;box-shadow:0 7px 18px #7167e833}.btn-primary:hover{background:#6157d5}.btn-soft{background:#f2f1ff;color:#6157d5;border:0;border-radius:10px;padding:9px 12px;font-weight:650}.btn-plain{background:white;border:1px solid var(--line);color:#60677b;border-radius:10px;padding:9px 12px;font-weight:600}.field{width:100%;border:1px solid #e7e9f0;border-radius:11px;padding:12px 13px;background:#fff;outline:none;color:var(--ink)}.field:focus{border-color:#aaa3fa;box-shadow:0 0 0 3px #7167e81a}.label{font-size:12px;font-weight:700;color:#6f7588;margin:0 0 7px;display:block}.tab{border:0;background:transparent;color:#8b90a2;padding:11px 17px;font-weight:650;border-radius:9px}.tab.active{color:#5e55d1;background:white;box-shadow:0 2px 8px #27294a12}.player-frame{position:relative;aspect-ratio:16/9;background:#202333;overflow:hidden;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#aeb2c2}.player-frame iframe,.player-frame video{width:100%;height:100%;position:absolute;inset:0;border:0;object-fit:contain}.placeholder{text-align:center}.msg{max-width:87%;padding:10px 12px;border-radius:13px;background:#f4f5f9;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.msg.mine{background:#efedff}.messages{display:flex;flex-direction:column;gap:11px;overflow:auto;scrollbar-width:thin}.avatar{width:34px;height:34px;border-radius:11px;background:#f0efff;color:#665de0;display:grid;place-items:center;font-weight:750;font-size:13px;flex:none}.status-dot{width:8px;height:8px;background:#44c58a;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px #44c58a20}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#25283b;color:white;padding:11px 16px;border-radius:12px;font-size:13px;z-index:50;box-shadow:0 8px 30px #10122230}.toast:empty{display:none}.modal-backdrop{position:fixed;inset:0;background:#20243a88;display:grid;place-items:center;padding:18px;z-index:40}.modal{width:min(100%,470px);background:white;border-radius:20px;padding:23px;box-shadow:0 25px 80px #17182d35}
-/* SyncParty's own visual layer: a warm, cinematic canvas around the existing room flow. */
-body{background:radial-gradient(ellipse at 12% 8%,#eeeaff 0,transparent 28rem),radial-gradient(ellipse at 90% 12%,#fff0e7 0,transparent 24rem),#f8f8fb;min-height:100vh}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);box-shadow:0 1px 0 #22243a06}
-header>div{max-width:1180px!important}
-header a>span:first-child{background:linear-gradient(145deg,#8175f6,#5c51d4)!important;box-shadow:0 8px 20px #7167e83d!important}
-#landing{padding-top:clamp(3.5rem,9vh,6.5rem)!important;padding-bottom:5rem!important}
-#landing>div:first-child{margin-bottom:2.25rem!important}
-#landing>div:first-child>span{background:#fff!important;border:1px solid #e9e5ff;box-shadow:0 5px 18px #433a8710;letter-spacing:.06em}
-#landing h1{font-size:clamp(2.65rem,6vw,4.5rem)!important;letter-spacing:-.065em!important;line-height:1.02!important}
-#landing h1 span{background:linear-gradient(110deg,#7167e8 8%,#a165c9 58%,#e48d70);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-#landing>div:first-child p{max-width:34rem;margin-inline:auto;font-size:1.05rem!important}
-.panel{border-color:#e9e8f0;box-shadow:0 18px 55px #31304c0a,0 2px 8px #31304c05}
-#landing>.panel{border-radius:24px;padding:clamp(1.35rem,4vw,2rem)!important;box-shadow:0 24px 80px #38325412,0 4px 14px #38325408}
-.btn-primary{background:linear-gradient(110deg,#7369e8,#645ad8);box-shadow:0 9px 22px #7167e83b;transition:transform .18s,box-shadow .18s,filter .18s}
-.btn-primary:hover{background:linear-gradient(110deg,#675ddd,#584fc8);box-shadow:0 12px 27px #7167e84a;transform:translateY(-1px)}
-.field{transition:border-color .16s,box-shadow .16s}
-.player-frame{border-radius:13px;background:radial-gradient(ellipse at 50% 45%,#34344b,#171824 74%)}
-#room>.grid>aside{border-radius:19px}
-.modal{border:1px solid #efedf5}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8f86f4;outline-offset:3px}
-@media(max-width:640px){#landing{padding-top:3rem!important}#room{padding-inline:1rem!important}#room>.flex:first-child{align-items:flex-start}.btn-plain,.btn-soft{padding-inline:.65rem}#room>.grid>aside{min-height:420px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-:root.theme-dark{color-scheme:dark;--dark-ink:#f2efff;--dark-muted:#c3bddb;--dark-page:#191326;--dark-surface:#241e35;--dark-raised:#302744;--dark-line:#403657;--dark-purple:#c0adff}
-.theme-dark body{color:var(--dark-ink)!important;background:radial-gradient(ellipse at 12% 8%,#33254f 0,transparent 28rem),radial-gradient(ellipse at 90% 12%,#322340 0,transparent 24rem),var(--dark-page)!important}
-.theme-dark header{background:rgba(29,23,44,.95)!important;border-color:var(--dark-line)!important;box-shadow:0 1px 0 #0003!important}
-.theme-dark .panel,.theme-dark .modal{background:var(--dark-surface)!important;border-color:var(--dark-line)!important;box-shadow:0 18px 55px #08051055!important}
-.theme-dark #landing>.panel{box-shadow:0 24px 80px #08051066!important}
-.theme-dark .field{background:#1b1628!important;color:var(--dark-ink)!important;border-color:var(--dark-line)!important}
-.theme-dark .field::placeholder{color:#a49bb9!important}
-.theme-dark .label{color:var(--dark-muted)!important}
-.theme-dark .tab{color:#bdb4d2!important}
-.theme-dark .tab.active{background:#3a3050!important;color:#e0d5ff!important}
-.theme-dark .btn-plain{background:#302744!important;color:#e0d9f1!important;border-color:var(--dark-line)!important}
-.theme-dark .btn-soft{background:#44365c!important;color:#d4c7ff!important}
-.theme-dark .msg{background:#302744!important;color:#f2efff!important}
-.theme-dark .msg.mine{background:#44365c!important}
-.theme-dark .avatar{background:#44365c!important;color:#e0d5ff!important}
-.theme-dark .toast{background:#302744!important;color:#f2efff!important}
-.theme-dark [class*="bg-[#"]{background:#302744!important}
-.theme-dark [class*="border-[#"]{border-color:var(--dark-line)!important}
-.theme-dark [class*="text-[#"]{color:var(--dark-muted)!important}
-.theme-dark [class~="text-[#7167e8]"],.theme-dark [class~="text-[#6157d5]"],.theme-dark [class~="text-[#5e55d1]"]{color:var(--dark-purple)!important}
-.theme-dark #landing>div:first-child>span{background:#302744!important;border-color:var(--dark-line)!important;color:var(--dark-purple)!important}
-.theme-dark #landing h1{color:var(--dark-ink)!important}
-.theme-dark #landing h1 span{background:linear-gradient(110deg,#b09cff 8%,#cd91eb 58%,#f0a08c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-.theme-toggle{min-height:38px;padding:8px 12px;border:1px solid #dcd5ff;border-radius:11px;background:#f1eeff;color:#5b4bc0;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.theme-toggle:hover{background:#e8e3ff}
-.theme-dark .theme-toggle{background:#392d50;color:#e0d5ff;border-color:#574873}
-.theme-dark .theme-toggle:hover{background:#493961}
-@media(max-width:480px){header>div{padding-inline:12px!important}.header-status-label{display:none}.theme-toggle{padding-inline:9px;font-size:11px}}
-#room>.grid>aside.chat-panel{height:clamp(440px,calc(100vh - 180px),700px);height:clamp(440px,calc(100dvh - 180px),700px);min-height:0!important;overflow:hidden}
-#messages{min-height:0;max-height:none;flex:1 1 auto;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;touch-action:pan-y}
-.messages>*{flex:0 0 auto}
-#playerFrame.guest-view iframe,#playerFrame.guest-view video{pointer-events:none}
-#chatForm{position:relative;flex:none;z-index:2}
-.mention-suggestions{position:absolute;left:12px;right:12px;bottom:calc(100% + 6px);max-height:180px;overflow:auto;padding:5px;background:#fff;border:1px solid #e9e5ff;border-radius:12px;box-shadow:0 12px 32px #28203c22;z-index:5}
-.mention-option{display:block;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#45405a;text-align:left;font-size:13px}
-.mention-option:hover,.mention-option.active{background:#f1eeff;color:#5b4bc0}
-.theme-dark .mention-suggestions{background:#241e35;border-color:#403657}
-.theme-dark .mention-option{color:#e4ddf3}
-.theme-dark .mention-option:hover,.theme-dark .mention-option.active{background:#44365c;color:#e0d5ff}
-.member-actions{max-width:90px;padding:5px 6px;border:1px solid #e5e2f0;border-radius:8px;background:#fff;color:#5b4bc0;font-size:10px;font-weight:700}
-.theme-dark .member-actions{border-color:#574873;background:#302744;color:#e0d5ff}
-.fullscreen-toggle{position:absolute;top:10px;right:10px;z-index:8;display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffff45;border-radius:10px;background:#111827d9;color:#fff;font-size:12px;font-weight:700;box-shadow:0 4px 16px #0004}
-.fullscreen-toggle:hover{background:#31234c}
-.fullscreen-toggle:disabled{opacity:.55;cursor:not-allowed}
-#playerFrame:fullscreen,#playerFrame:-webkit-full-screen{width:100vw;height:100vh;height:100dvh;max-width:none;aspect-ratio:auto;border-radius:0;background:#08070d}
-#playerFrame:fullscreen iframe,#playerFrame:fullscreen video,#playerFrame:-webkit-full-screen iframe,#playerFrame:-webkit-full-screen video{width:100%;height:100%;object-fit:contain}
-@media(max-width:767px){#room>.grid>aside.chat-panel{height:clamp(420px,65vh,620px);height:clamp(420px,65dvh,620px)}.fullscreen-toggle{top:7px;right:7px;padding:8px;font-size:11px}}
-.media-panel{overflow:hidden}.media-badge{border-radius:999px;background:#f1efff;color:#6055d2;padding:5px 9px;font-size:10px;font-weight:750;white-space:nowrap}.media-notice{margin:11px 0 0;color:#8e93a3;font-size:11px;line-height:1.5}.media-notice a,.media-call-link{color:#7167e8;text-decoration:underline;text-underline-offset:2px}.media-call-link{display:inline-block;margin:10px 0 0;font-size:12px;font-weight:650}.media-empty{margin:12px 0 0;color:#9297a7;font-size:11px}.theme-dark .media-badge{background:#44365c;color:#e0d5ff}.theme-dark .media-notice,.theme-dark .media-empty{color:#b6aecb}</style></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafafa">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Make a room, send the link and watch together in sync. Talk over it with voice or camera. No account needed.">
+<title>Syncparty — press play, everyone follows</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
 <body>
-<header class="h-[72px] border-b border-[#e9ebf2] bg-white/90"><div class="max-w-7xl mx-auto px-5 h-full flex items-center justify-between"><a class="flex items-center gap-3 no-underline text-inherit" href="#"><span class="w-10 h-10 rounded-[13px] bg-[#7167e8] text-white grid place-items-center shadow-md shadow-violet-200"><i class="fa-solid fa-play text-sm"></i></span><span class="font-extrabold tracking-[-.5px] text-[19px]">sync<span class="text-[#7167e8]">party</span></span></a><div class="flex items-center gap-3"><button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to dark purple theme" title="Switch to dark purple theme"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark / purple</span></button><div class="flex items-center gap-2 text-xs font-semibold text-[#84899a]"><span class="status-dot"></span><span class="header-status-label">Together, in real time</span></div></div></div></header>
-<main id="landing" class="max-w-[1040px] mx-auto px-5 py-14 md:py-20"><div class="text-center max-w-2xl mx-auto mb-10"><span class="inline-flex items-center gap-2 rounded-full bg-[#efeeff] text-[#6157d5] px-3 py-1.5 text-xs font-bold mb-5"><i class="fa-solid fa-wand-magic-sparkles"></i> YOUR PRIVATE LITTLE THEATER</span><h1 class="text-[40px] md:text-[56px] leading-[1.08] tracking-[-2.5px] font-extrabold mb-4">Good videos are<br class="sm:hidden"> better <span class="text-[#7167e8]">together.</span></h1><p class="text-[#858b9d] text-[16px] leading-7">Press play on a shared moment. Create a room, invite your people, and watch in sync from anywhere.</p></div><div class="panel max-w-[490px] mx-auto p-6 md:p-8"><div class="bg-[#f4f5f9] p-1 rounded-xl flex mb-6"><button id="createTab" class="tab active flex-1" onclick="setTab('create')"><i class="fa-solid fa-sparkles mr-2"></i>Create a room</button><button id="joinTab" class="tab flex-1" onclick="setTab('join')"><i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>Join a room</button></div><label class="label" for="displayName">YOUR NAME</label><input id="displayName" class="field mb-5" maxlength="24" placeholder="e.g. Alex" autocomplete="nickname"><div id="createFields"><div class="rounded-xl bg-[#f8f8fc] border border-[#efeff5] p-4 mb-5 flex gap-3"><span class="w-9 h-9 rounded-[11px] bg-white text-[#7167e8] grid place-items-center shadow-sm"><i class="fa-solid fa-crown"></i></span><div><div class="font-bold text-sm mb-1">You'll be the host</div><p class="text-xs text-[#9297a7] leading-5 m-0">You control playback. Everyone else follows along.</p></div></div><button class="btn-primary w-full" onclick="createRoom()">Host a video to watch together <i class="fa-solid fa-arrow-right ml-2"></i></button></div><div id="joinFields" class="hidden"><label class="label" for="roomCode">ROOM CODE</label><input id="roomCode" class="field mb-5 uppercase tracking-[2px] font-bold" placeholder="PARTY-XXXXXXXXXX" maxlength="16" autocomplete="off"><button class="btn-primary w-full" onclick="joinRoom()">Join the party <i class="fa-solid fa-arrow-right ml-2"></i></button><p class="text-center text-xs text-[#9a9eac] mt-4 mb-0">Ask your host for their room code or invite link.</p></div></div><p class="text-center text-[11px] text-[#a0a4b2] mt-5"><i class="fa-solid fa-lock mr-1"></i> No account, port, or network setup needed</p></main>
-<main id="room" class="hidden max-w-[1320px] mx-auto px-5 py-7"><div class="flex flex-wrap items-center justify-between gap-4 mb-6"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-[13px] bg-[#7167e8] text-white grid place-items-center"><i class="fa-solid fa-play"></i></div><div><div class="font-extrabold tracking-[-.3px]">SyncParty</div><div class="flex gap-2 items-center text-xs text-[#858b9d]"><span id="roomCodeDisplay" class="font-bold tracking-[1.2px] text-[#555b70]"></span><button class="text-[#7167e8]" onclick="copyRoom()" aria-label="Copy room code"><i class="fa-regular fa-copy"></i></button><span class="text-[#d4d5dd]">·</span><span id="roleBadge" class="font-semibold text-[#7167e8]"></span></div></div></div><div class="flex gap-2"><button class="btn-soft text-sm" onclick="copyInvite()"><i class="fa-solid fa-link mr-2"></i>Copy invite link</button><button class="btn-plain text-sm" onclick="leaveRoom()"><i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>Leave</button></div></div>
-<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-5"><section class="space-y-4 min-w-0"><div class="panel p-3 md:p-4"><div class="player-frame" id="playerFrame"><div class="placeholder"><div class="w-[58px] h-[58px] rounded-2xl bg-white/10 grid place-items-center mx-auto mb-3 text-white"><i class="fa-solid fa-play ml-1"></i></div><div class="font-semibold text-sm text-white">Your watch party starts here</div><div class="text-xs text-[#a9adba] mt-1">The host can load a video anytime</div></div><button id="fullscreenToggle" class="fullscreen-toggle" type="button" onclick="toggleFullscreen()" aria-label="Enter full screen" title="Enter full screen" disabled><i class="fa-solid fa-expand" aria-hidden="true"></i><span>Full screen</span></button></div><div class="flex items-center justify-between gap-3 px-1 pt-3"><div class="flex items-center gap-2 text-xs text-[#81879a]"><span class="status-dot"></span><span id="playStatus">Waiting for a video</span></div><div id="hostPlayback" class="hidden flex items-center gap-2"><button class="btn-plain !py-2 !px-3" onclick="seekBy(-10)" title="Back 10 seconds"><i class="fa-solid fa-rotate-left"></i><span class="text-xs ml-1">10</span></button><button id="playPauseBtn" class="btn-soft !py-2 !px-3" onclick="togglePlayback()"><i class="fa-solid fa-play"></i></button><button class="btn-plain !py-2 !px-3" onclick="seekBy(10)" title="Forward 10 seconds"><i class="fa-solid fa-rotate-right"></i><span class="text-xs ml-1">10</span></button></div><button id="resyncBtn" class="hidden text-xs font-bold text-[#7167e8] bg-[#f2f1ff] px-3 py-2 rounded-lg" onclick="requestSync()"><i class="fa-solid fa-rotate mr-1"></i>Force re-sync</button></div></div>
-<div id="mediaPanel" class="panel media-panel p-4"><div class="flex flex-wrap items-center justify-between gap-3 mb-3"><div><h2 class="font-bold text-sm m-0"><i class="fa-solid fa-microphone-lines text-[#7167e8] mr-2"></i>Voice &amp; camera</h2><p class="text-xs text-[#9599a8] mt-1 mb-0">Optional; your microphone and camera stay off until you join.</p></div><span class="media-badge">Free hosted call · up to 70</span></div><div class="flex flex-wrap items-center gap-2"><button id="voiceJoinButton" class="btn-soft text-xs" type="button" onclick="joinMedia('audio')"><i class="fa-solid fa-microphone mr-1"></i>Voice call window</button><button id="cameraJoinButton" class="btn-soft text-xs" type="button" onclick="joinMedia('video')"><i class="fa-solid fa-video mr-1"></i>Camera call window</button><button id="leaveMediaButton" class="btn-plain text-xs hidden" type="button" onclick="leaveMedia()"><i class="fa-solid fa-phone-slash mr-1"></i>Close call window</button><span id="mediaStatus" class="text-xs text-[#858b9d] sm:ml-auto">Your name is carried into the call. Your browser may ask for microphone or camera access.</span></div><p class="media-notice">On desktop, calls open in a compact window so your watch party stays in this tab. On phones and tablets, the browser may show the call as a full-screen page. If pop-ups are blocked, allow them for SyncParty or use the call link below. Calls are hosted by <a href="https://www.ffmuc.net/wiki/knb:meet-en" target="_blank" rel="noopener noreferrer">Freifunk München</a>. Its servers process call audio and video; calls are not end-to-end encrypted. Watch-party video stays in individual players.</p><p id="mediaEmptyState" class="media-empty">On desktop, the call opens in a compact window beside your watch party.</p><a id="mediaCallLink" class="media-call-link hidden" href="#" target="_blank" rel="noopener noreferrer" onclick="return openHostedCallFromLink(event)">Open the call in a new tab</a></div><div id="hostControls" class="panel p-5"><div class="flex items-center justify-between gap-3 mb-4"><div><h2 class="font-bold text-sm m-0">Choose what to watch</h2><p class="text-xs text-[#9599a8] mt-1 mb-0">Your playback controls sync for everyone.</p></div><div class="flex gap-1 p-1 rounded-lg bg-[#f4f5f9]"><button id="ytMode" class="tab active !px-3 !py-2 text-xs" onclick="setMode('youtube')"><i class="fa-brands fa-youtube mr-1"></i>YouTube</button><button id="mp4Mode" class="tab !px-3 !py-2 text-xs" onclick="setMode('mp4')"><i class="fa-solid fa-film mr-1"></i>Direct MP4</button></div></div><label class="label" for="videoUrl">VIDEO LINK OR ID</label><div class="flex flex-col sm:flex-row gap-2"><input id="videoUrl" class="field" placeholder="Paste a YouTube link or video ID"><button class="btn-primary shrink-0" onclick="loadVideo()"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Load &amp; Sync</button></div><p id="urlError" class="text-xs text-red-500 mt-2 mb-0 hidden"></p></div>
-<div id="guestBar" class="hidden panel px-5 py-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><span id="guestConnectionDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><div><div id="guestConnectionText" class="font-bold text-sm">Connecting to host…</div><div class="text-xs text-[#969aab] mt-1">Playback is controlled by the host</div></div></div><button id="retryConnection" class="hidden btn-soft !py-2 !px-3 text-xs" onclick="retryHostConnection()"><i class="fa-solid fa-rotate mr-1"></i>Retry connection</button></div></section>
-<aside class="panel chat-panel flex flex-col overflow-hidden"><div class="px-5 py-4 border-b border-[#eff0f5] flex items-center justify-between shrink-0"><div class="font-bold text-sm"><i class="fa-regular fa-comments text-[#7167e8] mr-2"></i>Party chat</div><span id="viewerCount" class="text-[11px] bg-[#f3f3f8] text-[#818699] rounded-full px-2.5 py-1">1 here</span></div><div id="viewerList" class="px-4 py-3 border-b border-[#eff0f5] flex gap-2 overflow-x-auto shrink-0"></div><div id="messages" class="messages flex-1 px-4 py-4" aria-live="polite"></div><form id="chatForm" class="p-3 border-t border-[#eff0f5] flex gap-2" onsubmit="sendChat(event)"><div id="mentionSuggestions" class="mention-suggestions hidden" role="listbox" aria-label="Mention someone"></div><input id="chatInput" class="field !py-2.5 !text-sm min-w-0" maxlength="500" placeholder="Say something nice… Use @ to mention someone" autocomplete="off"><button class="btn-primary !px-4 !py-2.5 shrink-0" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button></form></aside></div><p class="text-center text-[11px] text-[#a4a8b5] mt-5">Keep this tab open while you watch · Rooms sync through the cloud</p></main><div id="toast" class="toast" role="status"></div>
-<script src="./app.js?v=direct-call-window-20261016"></script>
-<script>
-if (typeof window.toggleTheme !== 'function') {
-  window.toggleTheme = function () {
-    const dark = document.documentElement.classList.toggle('theme-dark');
-    try { localStorage.setItem('syncparty-theme', dark ? 'dark' : 'light'); } catch {}
-    const button = document.getElementById('themeToggle');
-    if (button) {
-      button.innerHTML = '<i class="fa-solid ' + (dark ? 'fa-sun' : 'fa-moon') + '" aria-hidden="true"></i><span>' + (dark ? 'Light mode' : 'Dark / purple') + '</span>';
-      button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark purple theme');
-      button.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark purple theme');
-    }
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = dark ? '#191326' : '#f7f8fc';
-  };
-  try { if (localStorage.getItem('syncparty-theme') === 'dark') window.toggleTheme(); } catch {}
-}
-</script></body></html>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ LANDING ============ -->
+<div id="view-landing" class="view" hidden>
+  <header class="bar wrap">
+    <a class="logo" href="./" aria-label="Syncparty home">syncparty<span class="dot">.</span></a>
+    <nav class="bar-actions">
+      <button class="btn-text theme-toggle" type="button" data-action="theme">Dark</button>
+      <button class="btn-text" type="button" data-action="go-join" data-intent="signin" id="landingSignIn">Sign in</button>
+      <button class="btn btn-ink" type="button" data-action="go-join" data-intent="create">Start a room</button>
+    </nav>
+  </header>
+  <main id="main" class="wrap landing">
+    <section class="hero">
+      <div class="hero-left">
+        <p class="mono">WATCH TOGETHER / ANY DEVICE</p>
+        <h1>Press play.<br>Everyone<br>follows<span class="dot">.</span></h1>
+      </div>
+      <div class="hero-right">
+        <p class="lede">Make a room, send the link and watch the same video at the same moment. Talk over it with voice or camera. No account needed to start.</p>
+        <div class="row gap">
+          <button class="btn btn-red btn-lg" type="button" data-action="go-join" data-intent="create">Start a room</button>
+          <button class="btn btn-line btn-lg" type="button" data-action="go-join" data-intent="join">Join with a code</button>
+        </div>
+      </div>
+    </section>
+    <section class="features" aria-label="What you can do">
+      <div class="feature">
+        <p class="mono">01 / WATCH</p>
+        <h2>Any video.</h2>
+        <p>YouTube and direct video links play right in the room. Netflix, Prime Video, Disney+ and others sync through the Syncparty extension, with everyone signed in to their own account.</p>
+      </div>
+      <div class="feature">
+        <p class="mono">02 / TALK</p>
+        <h2>Voice and camera, in the room.</h2>
+        <p>No pop-up window and no second app. Mute, turn your camera on and chat on the same screen as the video.</p>
+      </div>
+      <div class="feature">
+        <p class="mono">03 / ANYWHERE</p>
+        <h2>Browser or Android.</h2>
+        <p>Open an invite link on any device. Sign in to keep your name and recent rooms, or join as a guest with just a name.</p>
+      </div>
+    </section>
+    <footer class="foot mono"><span>SYNCPARTY / A GZ MEDIA PROJECT</span><a href="extension/INSTALL.html">GET THE EXTENSION</a></footer>
+  </main>
+</div>
+
+<!-- ============ JOIN / SIGN IN ============ -->
+<div id="view-join" class="view" hidden>
+  <div class="join">
+    <aside class="join-side">
+      <a class="logo logo-light" href="./" data-action="go-landing">syncparty<span class="dot">.</span></a>
+      <div>
+        <h1 class="join-title">Start<br>watching<span class="dot">.</span></h1>
+        <p class="join-sub">Jump in as a guest in ten seconds, or sign in to keep your name and rooms.</p>
+      </div>
+      <p class="mono muted-light">NAME → ROOM</p>
+    </aside>
+    <main class="join-main" id="joinMain">
+      <div class="join-block">
+        <p class="mono" id="joinModeLabel">GUEST</p>
+        <label class="label" for="displayName">Your name</label>
+        <input id="displayName" class="field" maxlength="24" placeholder="e.g. Alex" autocomplete="nickname">
+        <div class="join-actions">
+          <button class="btn btn-red btn-lg grow" type="button" data-action="create-room">Start a room</button>
+        </div>
+        <div class="code-row">
+          <label class="sr" for="roomCode">Room code</label>
+          <input id="roomCode" class="field mono-field" placeholder="PARTY-XXXXXXXXXX" maxlength="16" autocomplete="off" spellcheck="false">
+          <button class="btn btn-ink" type="button" data-action="join-room">Join</button>
+        </div>
+        <p class="hint" id="joinHint">Guest rooms disappear when everyone leaves.</p>
+      </div>
+
+      <div class="join-block" id="recentBlock" hidden>
+        <p class="mono rule">RECENT ROOMS</p>
+        <ul class="list" id="recentList"></ul>
+      </div>
+
+      <div class="join-block" id="accountBlock">
+        <p class="mono rule">OR SIGN IN</p>
+        <div id="signedOut">
+          <label class="label" for="authEmail">Email</label>
+          <div class="code-row">
+            <input id="authEmail" class="field" type="email" placeholder="you@example.com" autocomplete="email">
+            <button class="btn btn-line" type="button" data-action="email-link">Send link</button>
+          </div>
+          <button class="btn btn-line wide" type="button" data-action="google" id="googleBtn" hidden>Continue with Google</button>
+          <p class="hint" id="authHint">We email you a one-tap sign-in link. No password.</p>
+        </div>
+        <div id="signedIn" hidden>
+          <p class="signed">Signed in as <b id="signedEmail"></b></p>
+          <button class="btn-text" type="button" data-action="sign-out">Sign out</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ ROOM ============ -->
+<div id="view-room" class="view" hidden>
+  <header class="bar wrap room-bar">
+    <div class="row gap-lg">
+      <a class="logo" href="./" data-action="leave-room" aria-label="Leave and go home">syncparty<span class="dot">.</span></a>
+      <button class="mono chip" type="button" data-action="copy-code" title="Copy room code"><span id="roomCodeDisplay"></span></button>
+    </div>
+    <div class="row gap">
+      <span class="mono small" id="presentCount">1 PRESENT</span>
+      <span class="mono small role" id="roleBadge">HOST</span>
+      <button class="btn-text theme-toggle" type="button" data-action="theme">Dark</button>
+      <button class="btn btn-ink" type="button" data-action="copy-invite">Invite</button>
+      <button class="btn btn-line" type="button" data-action="leave-room">Leave</button>
+    </div>
+  </header>
+
+  <main class="wrap room" id="roomMain">
+    <section class="stage">
+      <div class="player" id="playerFrame">
+        <div class="player-empty" id="playerEmpty">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M26 20v24l20-12z" fill="currentColor"/></svg>
+          <p class="mono small" id="playerEmptyText">WAITING FOR THE HOST TO PICK A VIDEO</p>
+        </div>
+        <p class="player-tag mono" id="playerTag" hidden></p>
+        <button class="player-fs mono" type="button" id="fsBtn" data-action="fullscreen" disabled>FULL SCREEN</button>
+      </div>
+
+      <div class="transport">
+        <div class="row gap">
+          <span class="live-dot" id="syncDot" aria-hidden="true"></span>
+          <span class="mono small" id="playStatus">NO VIDEO</span>
+        </div>
+        <div class="row gap host-only" id="hostTransport">
+          <button class="btn btn-line btn-sm" type="button" data-action="seek" data-delta="-10" aria-label="Back 10 seconds">−10</button>
+          <button class="btn btn-ink btn-sm" type="button" data-action="toggle-play" id="playBtn">Play</button>
+          <button class="btn btn-line btn-sm" type="button" data-action="seek" data-delta="10" aria-label="Forward 10 seconds">+10</button>
+        </div>
+        <button class="btn btn-line btn-sm guest-only" type="button" data-action="resync">Re-sync</button>
+      </div>
+
+      <div class="now">
+        <div>
+          <h1 class="now-title" id="nowTitle">Nothing playing yet</h1>
+          <p class="now-sub" id="nowSub">The host picks what everyone watches.</p>
+        </div>
+      </div>
+
+      <section class="panel host-only" id="sourcePanel" aria-labelledby="sourceHeading">
+        <div class="panel-head">
+          <h2 class="mono" id="sourceHeading">PICK WHAT TO WATCH</h2>
+          <div class="seg" role="tablist" aria-label="Source">
+            <button type="button" role="tab" class="seg-btn" data-source="youtube" aria-selected="true">YouTube</button>
+            <button type="button" role="tab" class="seg-btn" data-source="mp4" aria-selected="false">Video link</button>
+            <button type="button" role="tab" class="seg-btn" data-source="ext" aria-selected="false">Streaming</button>
+          </div>
+        </div>
+        <div class="code-row">
+          <label class="sr" for="videoUrl">Video link</label>
+          <input id="videoUrl" class="field" placeholder="Paste a YouTube link or video ID" autocomplete="off">
+          <button class="btn btn-red" type="button" data-action="load-video">Load for everyone</button>
+        </div>
+        <p class="hint" id="sourceHint">Each person's device plays the video itself. Syncparty only keeps everyone at the same moment.</p>
+        <p class="error" id="urlError" hidden></p>
+      </section>
+
+      <section class="panel guest-only" id="guestPanel">
+        <div class="row gap">
+          <span class="live-dot" id="guestDot" aria-hidden="true"></span>
+          <div>
+            <p class="strong" id="guestStatus">Connecting to the room…</p>
+            <p class="hint">The host controls playback for everyone.</p>
+          </div>
+        </div>
+        <button class="btn btn-line btn-sm" type="button" data-action="retry" id="retryBtn" hidden>Retry</button>
+      </section>
+    </section>
+
+    <aside class="side">
+      <section class="side-block" aria-labelledby="voiceHeading">
+        <div class="side-head">
+          <h2 class="mono" id="voiceHeading">VOICE</h2>
+          <span class="mono small muted" id="callCount">NOBODY IN CALL</span>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <div class="call-controls" id="callIdle">
+          <button class="btn btn-line grow" type="button" data-action="call-join" data-cam="0">Join voice</button>
+          <button class="btn btn-line grow" type="button" data-action="call-join" data-cam="1">Join with camera</button>
+        </div>
+        <div class="call-controls" id="callActive" hidden>
+          <button class="btn btn-line grow" type="button" data-action="call-mic" id="micBtn" aria-pressed="true">Mic on</button>
+          <button class="btn btn-line grow" type="button" data-action="call-cam" id="camBtn" aria-pressed="false">Camera off</button>
+          <button class="btn btn-red grow" type="button" data-action="call-leave">Leave call</button>
+        </div>
+        <p class="hint" id="callHint"></p>
+      </section>
+
+      <section class="side-block chat" aria-labelledby="chatHeading">
+        <div class="side-head">
+          <h2 class="mono" id="chatHeading">CHAT</h2>
+          <button class="btn-text small" type="button" data-action="toggle-people" id="peopleToggle" aria-expanded="false">People</button>
+        </div>
+        <ul class="people" id="peopleList" hidden></ul>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="reactions" role="group" aria-label="Send a reaction">
+          <button type="button" class="react" data-react="laugh" aria-label="Laugh">HA</button>
+          <button type="button" class="react" data-react="wow" aria-label="Wow">WOW</button>
+          <button type="button" class="react" data-react="love" aria-label="Love">♥</button>
+          <button type="button" class="react" data-react="clap" aria-label="Clap">CLAP</button>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <div class="mentions" id="mentionList" role="listbox" aria-label="Mention someone" hidden></div>
+          <label class="sr" for="chatInput">Message</label>
+          <input id="chatInput" class="field" maxlength="500" placeholder="Message · @ to mention" autocomplete="off">
+          <button class="btn btn-ink" type="submit">Send</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+  <div class="react-layer" id="reactLayer" aria-hidden="true"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">Syncparty needs JavaScript to run.</p></noscript>
+</body>
+</html>
