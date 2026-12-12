@@ -127,7 +127,7 @@ export class Player {
       const service = video.service || serviceName(video.url);
       const panel = el('div', { class: 'ext-panel' },
         el('p', { class: 'mono small', text: 'STREAMING / VIA EXTENSION' }),
-        el('h3', { text: 'Watching on ' + service }),
+        el('h3', { text: video.title ? video.title + ' on ' + service : 'Watching on ' + service }),
         el('p', { text: 'Everyone opens it in their own tab, signed in to their own ' + service + ' account. The Syncparty extension keeps the tabs in sync. Chat and voice stay here.' }),
         el('p', { class: 'mono small', id: 'extStatus', text: 'NOT STARTED YET' }),
       );
@@ -171,6 +171,7 @@ export class Player {
   }
 
   title() {
+    if (this.video?.title) return this.video.title;
     try {
       if (this.yt?.getVideoData) return this.yt.getVideoData()?.title || '';
       if (this.media) return decodeURIComponent(new URL(this.video.url).pathname.split('/').pop() || '') || 'Video link';

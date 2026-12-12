@@ -12,6 +12,7 @@ A GZ Media project.
 - **Rooms survive the host leaving**: hosting passes to the next person automatically. Reloading drops you back into your room.
 - **Accounts or guest**: guests just type a name. Email sign-in links (Google optional) keep your name and recent rooms.
 - **Reactions**, @mentions, people list with host controls (make host, remove, ban).
+- **Browse page** on Streaming: big search, Netflix-style rows (TMDB), where-to-watch per title (JustWatch data via TMDB), and free public-domain films from the Internet Archive that play right in the room.
 - **Streaming services** through the browser extension in `extension/`: Netflix, Prime Video, Disney+, JioHotstar, Max, Hulu, Crunchyroll, Apple TV+.
 - **Android app** in `android/` (Capacitor), built into an APK by GitHub Actions.
 
@@ -25,6 +26,7 @@ A GZ Media project.
 |---|---|
 | `js/app.js` | Rooms, presence, host hand-over, sync, chat, reactions |
 | `js/player.js` | YouTube, direct video and streaming (extension) sources |
+| `js/browse.js` | Streaming browse page: search, rows, where to watch, free films |
 | `js/call.js` | Voice and camera calls |
 | `js/auth.js` | Optional sign-in |
 | `extension/` | Browser extension for streaming services |
@@ -43,5 +45,6 @@ Then open http://localhost:8000.
 npm install
 node test/run.cjs path/to/any.webm      # rooms, sync, chat, 3-way call, host hand-over, phone layout
 node test/run-ext.cjs path/to/any.webm  # extension: worker starts, streaming tabs follow the host
+node test/run-browse.cjs path/to/any.webm # browse page with sample TMDB/Archive answers
 ```
 The tests replace Supabase with a fake that links browser tabs, so they run offline.

@@ -11,6 +11,13 @@ window.SYNCPARTY_CONFIG = {
   // Add 'google' after you turn on the Google provider in Supabase (see SETUP.md).
   authProviders: ['email'],
 
+  // Streaming browse page. A free TMDB key (themoviedb.org → Settings → API) shows every
+  // movie, show and anime with posters and where to watch. Either the "API Key" or the
+  // longer "API Read Access Token" works. Without it, only the free films row appears.
+  tmdbApiKey: '',
+  // Country for "where to watch" (two letters, e.g. 'IN', 'US', 'AE'). Empty = from the browser.
+  watchRegion: '',
+
   // Voice and camera. STUN servers help two devices find each other.
   iceServers: [
     { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
