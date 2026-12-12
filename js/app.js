@@ -787,6 +787,14 @@ function startTimers() {
   S.timers.push(setInterval(() => { if (S.role === 'host' && S.video && S.video.mode !== 'ext') hostPublish(false); }, 4000));
   S.timers.push(setInterval(() => { if (S.role === 'guest') applyNow(); else setPlayStatus(); checkHostless(); }, 1500));
   S.timers.push(setInterval(() => { if (S.role === 'guest' && S.connected) measureClock(); }, 30000));
+  // Tell everyone (host included) when the room can't reach the server.
+  const since = Date.now();
+  S.timers.push(setInterval(() => {
+    if (S.connected) S.lastOnline = Date.now();
+    const down = !S.connected && Date.now() - Math.max(S.lastOnline || 0, since) > 5000;
+    $('offlineBanner').hidden = !down;
+    if (down) $('presentCount').textContent = 'OFFLINE';
+  }, 1000));
 }
 function stopTimers() { S.timers.forEach(clearInterval); S.timers = []; }
 

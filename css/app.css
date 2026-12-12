@@ -240,3 +240,7 @@ body.is-host .guest-only{display:none!important}
   #presentCount{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Not-connected banner */
+.offline{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;padding-bottom:12px;background:var(--red);color:var(--red-ink);font-size:14px;max-width:none}
+.offline .live-dot{background:var(--red-ink)}

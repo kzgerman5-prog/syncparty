@@ -18,7 +18,7 @@ const results = (type, n = 10) => ({ results: names.slice(0, n).map((t, i) => ({
 async function mockApis(ctx, withKey) {
   await ctx.route('**/config.js', async route => {
     const res = await route.fetch();
-    route.fulfill({ response: res, body: (await res.text()) + (withKey ? "\nwindow.SYNCPARTY_CONFIG.tmdbApiKey='testkey';window.SYNCPARTY_CONFIG.watchRegion='IN';" : "\nwindow.SYNCPARTY_CONFIG.watchRegion='IN';") });
+    route.fulfill({ response: res, body: (await res.text()) + (withKey ? "\nwindow.SYNCPARTY_CONFIG.tmdbApiKey='testkey';window.SYNCPARTY_CONFIG.watchRegion='IN';" : "\nwindow.SYNCPARTY_CONFIG.tmdbApiKey='';window.SYNCPARTY_CONFIG.watchRegion='IN';") });
   });
   await ctx.route('https://api.themoviedb.org/**', route => {
     const u = new URL(route.request().url());
