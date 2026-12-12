@@ -464,6 +464,7 @@ function applyNow(fromEvent) {
   if (Math.abs(drift) > 1.0) { player.seek(target); player.setRate(1); }
   else if (player.mode === 'mp4' && st.playing) player.setRate(Math.abs(drift) < 0.12 ? 1 : drift > 0 ? 0.95 : 1.05);
   else player.setRate(1);
+  if (tapNeeded && player.isPlaying()) { tapNeeded = false; document.querySelectorAll('.tap-sync').forEach(n => n.remove()); }
   if (st.playing && !player.isPlaying()) {
     player.play().then(() => {
       if (player.mode === 'youtube') setTimeout(() => { if (S.lastState?.playing && !player.isPlaying()) needTap(); }, 2500);
